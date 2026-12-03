@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class LeverDoorTrigger : MonoBehaviour
@@ -21,7 +22,7 @@ public class LeverDoorTrigger : MonoBehaviour
     private Quaternion doorClosedRot;
     private Quaternion doorOpenRot;
 
-    private bool doorOpened = false;
+    private bool doorOpened = true;
     private bool leverLocked = false;
 
     void Start() //test
@@ -47,10 +48,12 @@ public class LeverDoorTrigger : MonoBehaviour
         if (!leverLocked && angle < openTriggerAngle)
         {
             AudioSource doorAudio = doorTransform.GetComponent<AudioSource>();
+            
 
             if (!doorOpened)
             {
                 doorTransform.localRotation = doorOpenRot;
+                Console.WriteLine("door open");
                 if (doorAudio && doorOpenClip)
                 {
                     doorAudio.clip = doorOpenClip;
